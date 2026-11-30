@@ -1,0 +1,68 @@
+# Paste this code to create table structure and importing the data
+
+CREATE DATABASE PYTHON_PRACTICE;
+use PYTHON_PRACTICE;
+
+-- 1. Orders table
+CREATE TABLE orders (
+    order_id INT PRIMARY KEY,
+    date DATE,
+    time TIME
+);
+
+-- 2. Order Details table
+CREATE TABLE order_details (
+    order_details_id INT PRIMARY KEY,
+    order_id INT,
+    pizza_id VARCHAR(50),
+    quantity INT
+);
+
+-- 3. Pizzas table
+CREATE TABLE pizzas (
+    pizza_id VARCHAR(50) PRIMARY KEY,
+    pizza_type_id VARCHAR(50),
+    size VARCHAR(10),
+    price DECIMAL(5,2)
+);
+
+-- 4. Pizza Types table
+CREATE TABLE pizza_types (
+    pizza_type_id VARCHAR(50) PRIMARY KEY,
+    name VARCHAR(100),
+    category VARCHAR(50),
+    ingredients TEXT
+);
+#Data importing
+
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/orders.csv'
+INTO TABLE orders
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 ROWS;
+
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/order_details.csv'
+INTO TABLE order_details
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 ROWS;
+describe pizza_types;
+
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/pizza_types.csv'
+INTO TABLE pizza_types
+Character Set latin1
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 ROWS;
+
+LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/pizzas.csv'
+INTO TABLE pizzas
+FIELDS TERMINATED BY ','
+ENCLOSED BY '"'
+LINES TERMINATED BY '\r\n'
+IGNORE 1 ROWS;
+select * from order_details;
+
